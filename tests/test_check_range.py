@@ -96,6 +96,31 @@ class PitchTests(unittest.TestCase):
         self.assertTrue(any('bes' in b and 'below' in b for b in bad))
         self.assertFalse(any("c''''" in b for b in bad))
 
+    def test_ossia_ceiling_is_written_c7(self):
+        # c'''' is written C7. d'''' is D7, past the altissimo ceiling.
+        ossia = r"""
+        \score { <<
+          { c'4 }
+          \new Staff \with { alignAboveContext = "main" } { c''''4 d''''4 }
+        >> }
+        """
+        bad = cr.violations(cr.collect_source(ossia))
+        self.assertFalse(any("c''''" in b for b in bad))
+        self.assertEqual(len(bad), 1)
+        self.assertIn("d''''", bad[0])
+        self.assertIn('C7', bad[0])
+
+    def test_overtone_partials_stop_at_written_c7(self):
+        src = r"""
+        \bookpart { \header { title = "Overtone Series & Lip Slurs" }
+          \score { c''''4\harmonic d''''4\harmonic } }
+        """
+        bad = cr.violations(cr.collect_source(src))
+        self.assertFalse(any("c''''" in b for b in bad))
+        self.assertEqual(len(bad), 1)
+        self.assertIn("d''''", bad[0])
+        self.assertIn('C7', bad[0])
+
     def test_harmonic_and_overtone_bookpart(self):
         self.assertEqual(cr.violations(cr.collect_source(
             r"\score { g'''4\harmonic bes4 }")), [])

@@ -113,8 +113,8 @@ You need [LilyPond 2.24](https://lilypond.org) and Python 3 with `pypdf` and `re
 * BWV 1007/1009: every note is the cello pitch + 21 semitones. The alto sounds an octave above the
   cello. The few notes below low B♭ are raised an octave.
 
-The original material stays within written B♭3–F♯6 on the main staff. Only the optional ossias and
-overtone partials go higher.
+The original material stays within written B♭3–F♯6 on the main staff. Optional ossias and
+overtone partials may go higher, up to written C7.
 
 ## Checks
 
@@ -136,8 +136,11 @@ the repo.
 `check_range.py` reads `src/0*.ly`, `src/pd-*.ly` and `vol2/src/*.ly`, including the Mutopia
 sources those files `\include`. It prints each file's lowest and highest written note. On the main
 staff the range is **B♭3–F♯6**. Notes above F♯6 are allowed only in ossia/altissimo staves and in
-the overtone-partial exercises (file 04). Chord symbols (`ChordNames` / `\chordmode`) are ignored.
-A note outside that rule fails the check, with the file, bar and source line.
+the overtone-partial exercises (file 04), and only up to written **C7** (`c''''`). Nothing may go
+below B♭3, including an ossia. Chord symbols (`ChordNames` / `\chordmode`) are ignored.
+A note outside that rule fails the check, with the file, bar and source line. The public-domain
+Bach arrangements are checked the same way. Their wrappers raise any written note below low B♭
+by an octave before it is engraved.
 
 `check_drift.py` re-runs `tools/ref.py`, `jazz.py`, `sight.py` and `vol2.py` and requires the
 LilyPond they would write to match the committed sources byte for byte. The generators seed
