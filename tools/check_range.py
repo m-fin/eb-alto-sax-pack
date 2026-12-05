@@ -4,7 +4,9 @@ The pack is engraved in written E-flat alto pitch. The README's playable
 range on the main staff is low B♭3 (MIDI 58) through high F♯6 (MIDI 90).
 Notes above F♯6 are allowed only in ossia/altissimo staves and in the
 overtone-partial exercises (diamond-note harmonics and the lip-slur
-bookpart). Chord-symbol ChordNames / \\chordmode blocks are not pitches.
+bookpart), and only up to written C7 (``c''''``, MIDI 96). Nothing,
+including an ossia, may go below B♭3. Chord-symbol ChordNames /
+\\chordmode blocks are not pitches.
 
 This is a focused LilyPond reader, not a full engraver: absolute and
 \\relative pitch, \\transpose, chords, grace notes, simultaneous voices,
@@ -16,8 +18,9 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-LOW = 58   # Bb3, written low B♭
-HIGH = 90  # F#6
+LOW = 58         # Bb3, written low B♭ (bes)
+HIGH = 90        # F#6, written high F♯ (fis''')
+OSSIA_HIGH = 96  # C7, written c''''. Altissimo and overtone ceiling.
 
 _NAT = [0, 2, 4, 5, 7, 9, 11]
 _PC_NAME = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']
@@ -1068,7 +1071,13 @@ def violations(hits):
         if hit.midi < LOW:
             place = 'ossia staff' if hit.ossia else 'main staff'
             msgs.append(f'{where} below {pitch_label(LOW)} on the {place}')
-        elif hit.midi > HIGH and not hit.ossia and not hit.allow_high:
+        elif hit.ossia or hit.allow_high:
+            if hit.midi > OSSIA_HIGH:
+                if hit.ossia:
+                    msgs.append(f'{where} above {pitch_label(OSSIA_HIGH)} on the ossia staff')
+                else:
+                    msgs.append(f'{where} above {pitch_label(OSSIA_HIGH)} in an overtone partial')
+        elif hit.midi > HIGH:
             msgs.append(f'{where} above {pitch_label(HIGH)} on the main staff')
     return msgs
 
@@ -1159,7 +1168,7 @@ def main(argv=None):
             print(msg, file=sys.stderr)
         return 1
     print(f'\n{len(summaries)} file(s) within written Bb3–F#6 '
-          f'(ossia and overtone partials may go higher).')
+          f'(ossia and overtone partials may go up to C7).')
     return 0
 
 
