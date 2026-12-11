@@ -48,6 +48,26 @@ Sources: `tools/vol2.py` (generator), `vol2/src/vol2-modern-jazz-etudes.ly` (Lil
 [`vol2/pdf/vol2-modern-jazz-etudes.pdf`](vol2/pdf/vol2-modern-jazz-etudes.pdf) (42 pages),
 `tools/vol2_combine.py` (cover, contents and bookmarks).
 
+## Listen-along MIDI
+
+Each of the 40 Vol. 2 études has a General MIDI file in [`vol2/midi/`](vol2/midi/) so you can hear the
+line and the rhythm at the printed tempo before you read it. The downloads page lists every file, from
+[`etude-01-cinder-grid.mid`](vol2/midi/etude-01-cinder-grid.mid) through `etude-40-last-exit-east.mid`.
+
+* **Concert pitch.** The PDFs are written for E♭ alto (written = concert + a major 6th). The MIDI files
+  are transposed down a major 6th, so they sound at concert pitch on any player. A written B4 is concert
+  D4. The instrument is alto sax, General MIDI program 66.
+* **Straight eighths.** Swing études are played as even eighth notes at the printed metronome mark. The
+  files do not apply a triplet swing feel. Straight-16th and odd-meter études match the rhythm on the page.
+* **Main staff only.** Optional altissimo ossia staves are left out, so each file is the line on the main staff.
+* **License.** The files are the same original études, dedicated to the public domain under **CC0 1.0**.
+
+Rebuild just the MIDI (this does not rewrite the PDFs):
+
+```bash
+python3 tools/vol2.py --midi
+```
+
 ## Volume 1: what's inside
 
 | File | Pages | What it is | License |
@@ -103,8 +123,11 @@ You need [LilyPond 2.24](https://lilypond.org) and Python 3 with `pypdf` and `re
 * `src/pd-*.ly` wrap the public-domain Mutopia Project LilyPond sources in `src/mutopia/` and add the
   alto transposition. The Mutopia files in `src/mutopia/` are unmodified.
 * `tools/combine.py` builds the cover, table of contents and bookmarks, and writes the combined PDF.
-* `tools/make_index.py` writes `index.html` (the downloads page) from the PDFs. `--check` fails if it's out
-  of date, a PDF isn't listed, or a page count in this README doesn't match its PDF.
+* `tools/vol2.py --midi` writes one concert-pitch MIDI file per Vol. 2 étude to `vol2/midi/`. It does not
+  engrave the PDFs.
+* `tools/make_index.py` writes `index.html` (the downloads page) from the PDFs and the Vol. 2 MIDI files.
+  `--check` fails if it's out of date, a PDF or MIDI file isn't listed, or a page count in this README
+  doesn't match its PDF.
 
 **Transposition check.** The written pitches of the Bach arrangements were compared note-for-note
 (via MIDI) against the original Mutopia files:
@@ -118,7 +141,7 @@ overtone partials may go higher, up to written C7.
 
 ## Checks
 
-CI (`.github/workflows/check.yml`) runs five checks. None of them need LilyPond.
+CI (`.github/workflows/check.yml`) runs six checks. None of them need LilyPond.
 
 ```bash
 python3 tools/make_index.py --check   # index.html and the page counts in this README
@@ -126,6 +149,7 @@ python3 tools/check_manifest.py       # every PDF is listed, and pages, sizes an
 python3 -m unittest discover -s tests -v
 python3 tools/check_range.py          # written pitch of every generated .ly file
 python3 tools/check_drift.py          # generators reproduce the committed .ly files
+python3 tools/check_midi.py           # 40 Vol. 2 MIDI files, concert pitch, fresh vs the generator
 ```
 
 `check_manifest.py` reads every PDF in `pdf/`, `pd-scans/`, `vol2/` and the repository root.
@@ -146,6 +170,12 @@ by an octave before it is engraved.
 LilyPond they would write to match the committed sources byte for byte. The generators seed
 Python's `random` module, so the result does not depend on the machine. CI runs the same commands.
 
+`check_midi.py` re-runs the Vol. 2 generator and requires every file in `vol2/midi/` to be a
+non-empty, valid MIDI file of the matching étude. There are 40 files, the instrument is alto sax
+(General MIDI program 66), the tempo is the printed metronome mark, and the pitches are the main
+staff in concert pitch (written pitch minus a major 6th). Swing is straight eighth notes. A stale
+file, a file still in written pitch, or a count other than 40 fails the check.
+
 ## Contributing
 
 Pull requests are welcome if they keep the pack legally clean:
@@ -159,7 +189,7 @@ Pull requests are welcome if they keep the pack legally clean:
 
 ## License
 
-The original material in this repository (all exercises and etudes in `pdf/01`–`09`, the generator
-code, and the alto transpositions) is dedicated to the public domain under **CC0 1.0** (see
-`LICENSE`). Public-domain works remain public domain. The CC0 dedication doesn't change their status
-or claim any rights in them.
+The original material in this repository (the exercises and etudes in `pdf/01`–`09` and Vol. 2,
+the Vol. 2 listen-along MIDI files, the generator code, and the alto transpositions) is dedicated
+to the public domain under **CC0 1.0** (see `LICENSE`). Public-domain works remain public domain.
+The CC0 dedication doesn't change their status or claim any rights in them.

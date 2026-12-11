@@ -1,5 +1,6 @@
 *.midi
 *.mid
+!vol2/midi/*.mid
 __pycache__/
 *.pyc
 *~

@@ -15,5 +15,7 @@ python3 tools/vol2.py
 lilypond -s -o vol2/pdf/vol2-modern-jazz-etudes vol2/src/vol2-modern-jazz-etudes.ly
 rm -f vol2/pdf/*.midi
 python3 tools/vol2_combine.py
+# Listen-along MIDI. Separate from the PDF engraving above, so the PDFs are not rewritten.
+python3 tools/vol2.py --midi
 python3 tools/make_index.py
 python3 tools/make_social_card.py
