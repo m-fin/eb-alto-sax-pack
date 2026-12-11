@@ -1,6 +1,6 @@
 """Vol. 2 — Original advanced modern-jazz etudes for E-flat alto sax (written pitch). CC0.
 Generic modern-jazz devices only; no quotation or paraphrase of any recorded solo or composition."""
-import random, sys, os
+import random, re, sys, os
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from common import *
 from jazzlib import *
@@ -79,7 +79,7 @@ def prog_odd(nbars, barlen, seed):
 
 METER={'4/4':([4,4,4,4],'4/4'),'5/4':([4]*5,'5/4'),'7/8':([4,4,6],'2,2,3 7/8'),'9/8':([6,6,6],'9/8'),'11/8':([6,6,6,4],'3,3,3,2 11/8'),'7/4':([4]*7,'7/4')}
 
-def build(prog, sizes_per_bar, tables, devices, start=72):
+def build(prog, sizes_per_bar, tables, devices, start=72, ossia=True):
     tl=[]; t=0
     for ch,d in prog: tl.append((t,t+d,ch)); t+=d
     def chord_at(x):
@@ -128,13 +128,14 @@ def build(prog, sizes_per_bar, tables, devices, start=72):
             parts=body.split(' ',1)
             if not parts[0].startswith(('r','\\')) and '\\' not in parts[0]: parts[0]+=random.choice(dyn); body=' '.join(parts)
         if allp and ossias<3 and 2<b<len(bars)-1 and min(allp)>=73 and max(allp)<=84 and random.random()<.45:
-            oparts=[]; first=True
-            for c in cs:
-                notes=[c[6].spell(p+12, None) if (p%12) in c[6].names else name(p+12, True) for p in c[5]]
-                aa=['']*len(notes)
-                if first and notes: aa[0]='^\\markup{\\tiny \\italic "altiss. ad lib."}'; first=False
-                oparts.append(render(c[2],notes,aa))
-            body=r'<< { %s } \new Staff \with { alignAboveContext = "main" \remove "Time_signature_engraver" fontSize = #-3 \override StaffSymbol.staff-space = #(magstep -3) \override StaffSymbol.thickness = #(magstep -3) firstClef = ##f } { %s } >>' % (body,' '.join(oparts))
+            if ossia:
+                oparts=[]; first=True
+                for c in cs:
+                    notes=[c[6].spell(p+12, None) if (p%12) in c[6].names else name(p+12, True) for p in c[5]]
+                    aa=['']*len(notes)
+                    if first and notes: aa[0]='^\\markup{\\tiny \\italic "altiss. ad lib."}'; first=False
+                    oparts.append(render(c[2],notes,aa))
+                body=r'<< { %s } \new Staff \with { alignAboveContext = "main" \remove "Time_signature_engraver" fontSize = #-3 \override StaffSymbol.staff-space = #(magstep -3) \override StaffSymbol.thickness = #(magstep -3) firstClef = ##f } { %s } >>' % (body,' '.join(oparts))
             ossias+=1
         out.append(body+' |')
     return '\n'.join(out), used, ossias
@@ -158,20 +159,27 @@ CONCEPT_SEEDS={
  'How to practise these etudes':542,
 }
 
-def etude(i, meter, bars, tempo, feel, tables, seed):
+def render_etude(i, meter, bars, tempo, feel, tables, seed, ossia=True):
+    """One étude. ossia=False keeps the same notes and the same random draws, without the altissimo staff."""
     random.seed(seed)
     sizes,ts=METER[meter]; bl=sum(sizes)
     prog=prog44(bl*bars,seed) if meter=='4/4' else prog_odd(bars,bl,seed)
     random.seed(seed+7)
     devs=random.sample(VOC2,5)
-    line,used,oss=build(prog,[sizes]*bars,tables,devs)
-    title='%d. %s' % (i, TITLES[i-1])
-    harm='thirds cycles & reharmonized ii–Vs' if meter=='4/4' else 'odd-meter cycles & tritone-sub ii–Vs'
-    sub='%s · %s · %s. Devices: %s.%s Chord symbols are for E♭ alto (written key).' % (meter, feel, harm, ', '.join(devs), ' Small staff = optional altissimo.' if oss else '')
+    line,used,oss=build(prog,[sizes]*bars,tables,devs,ossia=ossia)
+    return dict(i=i, meter=meter, ts=ts, tempo=tempo, feel=feel, line=line, devs=devs, oss=oss,
+                prog=prog, title=TITLES[i-1])
+
+def etude(i, meter, bars, tempo, feel, tables, seed):
+    p=render_etude(i, meter, bars, tempo, feel, tables, seed)
+    title='%d. %s' % (i, p['title'])
+    harm='thirds cycles & reharmonized ii–Vs' if p['meter']=='4/4' else 'odd-meter cycles & tritone-sub ii–Vs'
+    sub='%s · %s · %s. Devices: %s.%s Chord symbols are for E♭ alto (written key).' % (
+        p['meter'], p['feel'], harm, ', '.join(p['devs']), ' Small staff = optional altissimo.' if p['oss'] else '')
     return r'''\bookpart { \paper { page-count = 1 } %s
 \score { << \new ChordNames { \set chordChanges = ##t \chordmode { %s } }
 \new Staff = "main" { \time %s \tempo "%s" %s \accidentalStyle modern %s \bar "|." } >> \layout { indent = 0 } } }''' % (
-        header_block(title, sub, composer='Original etude — CC0'), chordmode(prog), ts, feel, tempo, line)
+        header_block(title, sub, composer='Original etude — CC0'), chordmode(p['prog']), p['ts'], p['feel'], p['tempo'], p['line'])
 
 def concepts():
     random.seed(42)
@@ -215,7 +223,67 @@ def ly_source():
     body=concepts()+'\n'+'\n'.join(etude(*s) for s in specs())
     return '\\version "2.24.4"\n#(set-global-staff-size 18.5)\n'+PAPER+r'\book { '+body+' }'
 
-def main():
+def slug(title):
+    return re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+
+def midi_filename(i, title):
+    return 'etude-%02d-%s.mid' % (i, slug(title))
+
+# Written alto sounds a major 6th lower. \transpose c ees, takes written C to concert E-flat.
+# Swing stays straight eighths: LilyPond MIDI does not apply a triplet feel unless asked.
+def midi_score(p):
+    return r'''\score {
+\transpose c ees, {
+\new Staff \with { midiInstrument = "alto sax" } {
+\time %s
+\tempo "%s" %s
+\accidentalStyle modern
+%s
+\bar "|."
+} }
+\midi { }
+}''' % (p['ts'], p['feel'], p['tempo'], p['line'])
+
+def midi_catalog():
+    """One listen-along MIDI description per étude. Deterministic; does not touch the tree."""
+    out=[]
+    for spec in specs():
+        p=render_etude(*spec, ossia=False)
+        filename=midi_filename(p['i'], p['title'])
+        score=midi_score(p)
+        out.append(dict(p, number=p['i'], filename=filename, path='vol2/midi/'+filename, score=score,
+                        document='\\version "2.24.4"\n'+score+'\n'))
+    names=[e['filename'] for e in out]
+    assert len(out)==40 and len(set(names))==40
+    return out
+
+def compile_midi(lilypond=None):
+    """Write vol2/midi/etude-NN-slug.mid. Does not engrave or replace the PDFs."""
+    import shutil, subprocess, tempfile
+    exe=lilypond or os.environ.get('LILYPOND') or shutil.which('lilypond')
+    if not exe:
+        raise SystemExit('lilypond not found (install LilyPond 2.24, or set LILYPOND)')
+    entries=midi_catalog()
+    dest=os.path.normpath(os.path.join(HERE,'..','vol2','midi'))
+    os.makedirs(dest, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        ly=os.path.join(tmp,'vol2-midi.ly')
+        open(ly,'w').write('\\version "2.24.4"\n'+'\n'.join(e['score'] for e in entries)+'\n')
+        base=os.path.join(tmp,'bundle')
+        subprocess.run([exe,'-s','-dno-print-pages','-dmidi-extension=mid','-o',base,ly], check=True)
+        produced=[base+'.mid']+[base+'-%d.mid' % n for n in range(1,len(entries))]
+        missing=[p for p in produced if not os.path.isfile(p)]
+        if missing:
+            raise SystemExit('lilypond did not write %s' % missing[0])
+        for src,entry in zip(produced, entries):
+            shutil.copyfile(src, os.path.join(dest, entry['filename']))
+    print(dest, len(entries))
+
+def main(argv=None):
+    argv=list(sys.argv[1:] if argv is None else argv)
+    if '--midi' in argv:
+        compile_midi()
+        return
     text=ly_source()
     out=os.path.join(HERE,'..','vol2','src','vol2-modern-jazz-etudes.ly')
     open(out,'w').write(text)
