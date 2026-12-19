@@ -53,6 +53,7 @@ Sources: `tools/vol2.py` (generator), `vol2/src/vol2-modern-jazz-etudes.ly` (Lil
 Each of the 40 Vol. 2 études has a General MIDI file in [`vol2/midi/`](vol2/midi/) so you can hear the
 line and the rhythm at the printed tempo before you read it. The downloads page lists every file, from
 [`etude-01-cinder-grid.mid`](vol2/midi/etude-01-cinder-grid.mid) through `etude-40-last-exit-east.mid`.
+The downloads page also includes an in-browser preview player with practice speed controls (0.5×, 0.75×, 1.0×).
 
 * **Concert pitch.** The PDFs are written for E♭ alto (written = concert + a major 6th). The MIDI files
   are transposed down a major 6th, so they sound at concert pitch on any player. A written B4 is concert
@@ -141,7 +142,7 @@ overtone partials may go higher, up to written C7.
 
 ## Checks
 
-CI (`.github/workflows/check.yml`) runs six checks. None of them need LilyPond.
+CI (`.github/workflows/check.yml`) runs seven checks. None of them need LilyPond.
 
 ```bash
 python3 tools/make_index.py --check   # index.html and the page counts in this README
@@ -150,6 +151,7 @@ python3 -m unittest discover -s tests -v
 python3 tools/check_range.py          # written pitch of every generated .ly file
 python3 tools/check_drift.py          # generators reproduce the committed .ly files
 python3 tools/check_midi.py           # 40 Vol. 2 MIDI files, concert pitch, fresh vs the generator
+node --test tests/test_midi_player.mjs  # SMF parser used by the downloads-page preview player
 ```
 
 `check_manifest.py` reads every PDF in `pdf/`, `pd-scans/`, `vol2/` and the repository root.

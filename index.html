@@ -9,14 +9,21 @@
 <meta property="og:image" content="https://m-fin.github.io/eb-alto-sax-pack/site/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The pack's title next to the first page of the original etude Glass Harbor">
 <meta name="twitter:card" content="summary_large_image">
-<style>:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1f;--mut:#5c5c66;--line:#ddd8cc;--acc:#8a4b00}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--mut:#a6a6ad;--line:#333;--acc:#f2a541}}
+<style>:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1f;--mut:#5c5c66;--line:#ddd8cc;--acc:#8a4b00;--btn:#efe8d8;--btnfg:#1d1d1f}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--mut:#a6a6ad;--line:#333;--acc:#f2a541;--btn:#2a2a2a;--btnfg:#ececec}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 main{max-width:960px;margin:0 auto;padding:2rem 1rem 4rem}h1{font-size:1.9rem;margin:.2rem 0}h2{font-size:1.15rem;margin:2.2rem 0 .3rem}
-p{margin:.4rem 0}.mut{color:var(--mut)}a{color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+p{margin:.4rem 0}.mut{color:var(--mut)}a{color:var(--acc)}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.4rem .6rem}
-ul.midi{list-style:none;padding:0;margin:.5rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.2rem 1rem}
-ul.midi li{margin:0}
+ul.midi{list-style:none;padding:0;margin:.5rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.35rem 1rem}
+ul.midi li{margin:0;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.midi-enhance{display:none}html.midi-ready .midi-enhance{display:flex}
+.midi-toolbar{flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:.7rem 0 .2rem}
+.midi-speeds{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.midi-speeds span{color:var(--mut);font-size:.9rem}
+button.midi-play,button.midi-speed{font:inherit;font-size:.85rem;line-height:1.2;border:1px solid var(--line);background:var(--btn);color:var(--btnfg);border-radius:.35rem;padding:.18rem .5rem;cursor:pointer}
+button.midi-play[aria-pressed="true"],button.midi-speed[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);font-weight:600}
+.midi-status{min-height:1.4em}
 table{width:100%;border-collapse:collapse;margin-top:.5rem}th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}td.n{white-space:nowrap;text-align:right}
 footer{margin-top:3rem;color:var(--mut);font-size:.9rem}</style></head><body><a class="skip" href="#main">Skip to downloads</a>
@@ -67,47 +74,47 @@ The combined PDFs are also attached to each <a href="https://github.com/m-fin/eb
 <table><thead><tr><th scope="col">Download</th><th scope="col" class="n">Pages</th><th scope="col" class="n">Size</th><th scope="col">License</th></tr></thead><tbody>
 <tr><td><a href="vol2/pdf/vol2-modern-jazz-etudes.pdf" download>40 Advanced Modern Jazz Études</a><br><span class="mut">vol2-modern-jazz-etudes.pdf</span></td><td class="n">42</td><td class="n">3.8 MB</td><td>CC0</td></tr>
 </tbody></table></section>
-<section aria-labelledby="vol-2-listen-along-midi"><h2 id="vol-2-listen-along-midi">Vol. 2: listen-along MIDI</h2><p class="mut">One file per étude, alto sax (General MIDI program 66), at the tempo printed on the page. Concert pitch: a major 6th below the written alto part. Swing études are straight eighth notes. Optional altissimo ossia staves are not included. CC0, the same as the études.</p><ul class="midi">
-<li><a href="vol2/midi/etude-01-cinder-grid.mid" download>1. Cinder Grid</a></li>
-<li><a href="vol2/midi/etude-02-black-ice-run.mid" download>2. Black Ice Run</a></li>
-<li><a href="vol2/midi/etude-03-neon-ladder.mid" download>3. Neon Ladder</a></li>
-<li><a href="vol2/midi/etude-04-torque.mid" download>4. Torque</a></li>
-<li><a href="vol2/midi/etude-05-glass-engine.mid" download>5. Glass Engine</a></li>
-<li><a href="vol2/midi/etude-06-brushfire-math.mid" download>6. Brushfire Math</a></li>
-<li><a href="vol2/midi/etude-07-night-shift-dialect.mid" download>7. Night Shift Dialect</a></li>
-<li><a href="vol2/midi/etude-08-steel-origami.mid" download>8. Steel Origami</a></li>
-<li><a href="vol2/midi/etude-09-crosswind.mid" download>9. Crosswind</a></li>
-<li><a href="vol2/midi/etude-10-pressure-front.mid" download>10. Pressure Front</a></li>
-<li><a href="vol2/midi/etude-11-hollow-point-blue.mid" download>11. Hollow Point Blue</a></li>
-<li><a href="vol2/midi/etude-12-signal-chain.mid" download>12. Signal Chain</a></li>
-<li><a href="vol2/midi/etude-13-riptide-theory.mid" download>13. Riptide Theory</a></li>
-<li><a href="vol2/midi/etude-14-graphite.mid" download>14. Graphite</a></li>
-<li><a href="vol2/midi/etude-15-lantern-code.mid" download>15. Lantern Code</a></li>
-<li><a href="vol2/midi/etude-16-fast-weather.mid" download>16. Fast Weather</a></li>
-<li><a href="vol2/midi/etude-17-vertigo-street.mid" download>17. Vertigo Street</a></li>
-<li><a href="vol2/midi/etude-18-basalt.mid" download>18. Basalt</a></li>
-<li><a href="vol2/midi/etude-19-afterburn.mid" download>19. Afterburn</a></li>
-<li><a href="vol2/midi/etude-20-jagged-halo.mid" download>20. Jagged Halo</a></li>
-<li><a href="vol2/midi/etude-21-overclock.mid" download>21. Overclock</a></li>
-<li><a href="vol2/midi/etude-22-shatterline.mid" download>22. Shatterline</a></li>
-<li><a href="vol2/midi/etude-23-wolf-interval.mid" download>23. Wolf Interval</a></li>
-<li><a href="vol2/midi/etude-24-carbon-bloom.mid" download>24. Carbon Bloom</a></li>
-<li><a href="vol2/midi/etude-25-smoke-geometry.mid" download>25. Smoke Geometry</a></li>
-<li><a href="vol2/midi/etude-26-ironwood.mid" download>26. Ironwood</a></li>
-<li><a href="vol2/midi/etude-27-static-horizon.mid" download>27. Static Horizon</a></li>
-<li><a href="vol2/midi/etude-28-heatwave-grammar.mid" download>28. Heatwave Grammar</a></li>
-<li><a href="vol2/midi/etude-29-northern-ledger.mid" download>29. Northern Ledger</a></li>
-<li><a href="vol2/midi/etude-30-switchyard.mid" download>30. Switchyard</a></li>
-<li><a href="vol2/midi/etude-31-phase-drift.mid" download>31. Phase Drift</a></li>
-<li><a href="vol2/midi/etude-32-thunder-ledger.mid" download>32. Thunder Ledger</a></li>
-<li><a href="vol2/midi/etude-33-cobalt-run.mid" download>33. Cobalt Run</a></li>
-<li><a href="vol2/midi/etude-34-night-market.mid" download>34. Night Market</a></li>
-<li><a href="vol2/midi/etude-35-ember-logic.mid" download>35. Ember Logic</a></li>
-<li><a href="vol2/midi/etude-36-granite-tide.mid" download>36. Granite Tide</a></li>
-<li><a href="vol2/midi/etude-37-skyline-fracture.mid" download>37. Skyline Fracture</a></li>
-<li><a href="vol2/midi/etude-38-quicksilver.mid" download>38. Quicksilver</a></li>
-<li><a href="vol2/midi/etude-39-dust-devil.mid" download>39. Dust Devil</a></li>
-<li><a href="vol2/midi/etude-40-last-exit-east.mid" download>40. Last Exit East</a></li>
+<section aria-labelledby="vol-2-listen-along-midi"><h2 id="vol-2-listen-along-midi">Vol. 2: listen-along MIDI</h2><p class="mut">One file per étude, alto sax (General MIDI program 66), at the tempo printed on the page. Concert pitch: a major 6th below the written alto part. Swing études are straight eighth notes. Optional altissimo ossia staves are not included. CC0, the same as the études. Use Play to preview a file in the browser, or download the .mid file.</p><div class="midi-toolbar midi-enhance" id="midi-player"><div class="midi-speeds" role="group" aria-label="Practice speed"><span>Speed</span><button type="button" class="midi-speed" data-speed="0.5" aria-pressed="false">0.5×</button><button type="button" class="midi-speed" data-speed="0.75" aria-pressed="false">0.75×</button><button type="button" class="midi-speed" data-speed="1" aria-pressed="true">1.0×</button></div><p id="midi-status" class="midi-status mut" aria-live="polite">Choose an étude to preview.</p></div><ul class="midi">
+<li><a href="vol2/midi/etude-01-cinder-grid.mid" download>1. Cinder Grid</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-01-cinder-grid.mid" data-title="1. Cinder Grid" aria-pressed="false" aria-label="Play 1. Cinder Grid">Play</button></li>
+<li><a href="vol2/midi/etude-02-black-ice-run.mid" download>2. Black Ice Run</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-02-black-ice-run.mid" data-title="2. Black Ice Run" aria-pressed="false" aria-label="Play 2. Black Ice Run">Play</button></li>
+<li><a href="vol2/midi/etude-03-neon-ladder.mid" download>3. Neon Ladder</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-03-neon-ladder.mid" data-title="3. Neon Ladder" aria-pressed="false" aria-label="Play 3. Neon Ladder">Play</button></li>
+<li><a href="vol2/midi/etude-04-torque.mid" download>4. Torque</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-04-torque.mid" data-title="4. Torque" aria-pressed="false" aria-label="Play 4. Torque">Play</button></li>
+<li><a href="vol2/midi/etude-05-glass-engine.mid" download>5. Glass Engine</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-05-glass-engine.mid" data-title="5. Glass Engine" aria-pressed="false" aria-label="Play 5. Glass Engine">Play</button></li>
+<li><a href="vol2/midi/etude-06-brushfire-math.mid" download>6. Brushfire Math</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-06-brushfire-math.mid" data-title="6. Brushfire Math" aria-pressed="false" aria-label="Play 6. Brushfire Math">Play</button></li>
+<li><a href="vol2/midi/etude-07-night-shift-dialect.mid" download>7. Night Shift Dialect</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-07-night-shift-dialect.mid" data-title="7. Night Shift Dialect" aria-pressed="false" aria-label="Play 7. Night Shift Dialect">Play</button></li>
+<li><a href="vol2/midi/etude-08-steel-origami.mid" download>8. Steel Origami</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-08-steel-origami.mid" data-title="8. Steel Origami" aria-pressed="false" aria-label="Play 8. Steel Origami">Play</button></li>
+<li><a href="vol2/midi/etude-09-crosswind.mid" download>9. Crosswind</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-09-crosswind.mid" data-title="9. Crosswind" aria-pressed="false" aria-label="Play 9. Crosswind">Play</button></li>
+<li><a href="vol2/midi/etude-10-pressure-front.mid" download>10. Pressure Front</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-10-pressure-front.mid" data-title="10. Pressure Front" aria-pressed="false" aria-label="Play 10. Pressure Front">Play</button></li>
+<li><a href="vol2/midi/etude-11-hollow-point-blue.mid" download>11. Hollow Point Blue</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-11-hollow-point-blue.mid" data-title="11. Hollow Point Blue" aria-pressed="false" aria-label="Play 11. Hollow Point Blue">Play</button></li>
+<li><a href="vol2/midi/etude-12-signal-chain.mid" download>12. Signal Chain</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-12-signal-chain.mid" data-title="12. Signal Chain" aria-pressed="false" aria-label="Play 12. Signal Chain">Play</button></li>
+<li><a href="vol2/midi/etude-13-riptide-theory.mid" download>13. Riptide Theory</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-13-riptide-theory.mid" data-title="13. Riptide Theory" aria-pressed="false" aria-label="Play 13. Riptide Theory">Play</button></li>
+<li><a href="vol2/midi/etude-14-graphite.mid" download>14. Graphite</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-14-graphite.mid" data-title="14. Graphite" aria-pressed="false" aria-label="Play 14. Graphite">Play</button></li>
+<li><a href="vol2/midi/etude-15-lantern-code.mid" download>15. Lantern Code</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-15-lantern-code.mid" data-title="15. Lantern Code" aria-pressed="false" aria-label="Play 15. Lantern Code">Play</button></li>
+<li><a href="vol2/midi/etude-16-fast-weather.mid" download>16. Fast Weather</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-16-fast-weather.mid" data-title="16. Fast Weather" aria-pressed="false" aria-label="Play 16. Fast Weather">Play</button></li>
+<li><a href="vol2/midi/etude-17-vertigo-street.mid" download>17. Vertigo Street</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-17-vertigo-street.mid" data-title="17. Vertigo Street" aria-pressed="false" aria-label="Play 17. Vertigo Street">Play</button></li>
+<li><a href="vol2/midi/etude-18-basalt.mid" download>18. Basalt</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-18-basalt.mid" data-title="18. Basalt" aria-pressed="false" aria-label="Play 18. Basalt">Play</button></li>
+<li><a href="vol2/midi/etude-19-afterburn.mid" download>19. Afterburn</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-19-afterburn.mid" data-title="19. Afterburn" aria-pressed="false" aria-label="Play 19. Afterburn">Play</button></li>
+<li><a href="vol2/midi/etude-20-jagged-halo.mid" download>20. Jagged Halo</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-20-jagged-halo.mid" data-title="20. Jagged Halo" aria-pressed="false" aria-label="Play 20. Jagged Halo">Play</button></li>
+<li><a href="vol2/midi/etude-21-overclock.mid" download>21. Overclock</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-21-overclock.mid" data-title="21. Overclock" aria-pressed="false" aria-label="Play 21. Overclock">Play</button></li>
+<li><a href="vol2/midi/etude-22-shatterline.mid" download>22. Shatterline</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-22-shatterline.mid" data-title="22. Shatterline" aria-pressed="false" aria-label="Play 22. Shatterline">Play</button></li>
+<li><a href="vol2/midi/etude-23-wolf-interval.mid" download>23. Wolf Interval</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-23-wolf-interval.mid" data-title="23. Wolf Interval" aria-pressed="false" aria-label="Play 23. Wolf Interval">Play</button></li>
+<li><a href="vol2/midi/etude-24-carbon-bloom.mid" download>24. Carbon Bloom</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-24-carbon-bloom.mid" data-title="24. Carbon Bloom" aria-pressed="false" aria-label="Play 24. Carbon Bloom">Play</button></li>
+<li><a href="vol2/midi/etude-25-smoke-geometry.mid" download>25. Smoke Geometry</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-25-smoke-geometry.mid" data-title="25. Smoke Geometry" aria-pressed="false" aria-label="Play 25. Smoke Geometry">Play</button></li>
+<li><a href="vol2/midi/etude-26-ironwood.mid" download>26. Ironwood</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-26-ironwood.mid" data-title="26. Ironwood" aria-pressed="false" aria-label="Play 26. Ironwood">Play</button></li>
+<li><a href="vol2/midi/etude-27-static-horizon.mid" download>27. Static Horizon</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-27-static-horizon.mid" data-title="27. Static Horizon" aria-pressed="false" aria-label="Play 27. Static Horizon">Play</button></li>
+<li><a href="vol2/midi/etude-28-heatwave-grammar.mid" download>28. Heatwave Grammar</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-28-heatwave-grammar.mid" data-title="28. Heatwave Grammar" aria-pressed="false" aria-label="Play 28. Heatwave Grammar">Play</button></li>
+<li><a href="vol2/midi/etude-29-northern-ledger.mid" download>29. Northern Ledger</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-29-northern-ledger.mid" data-title="29. Northern Ledger" aria-pressed="false" aria-label="Play 29. Northern Ledger">Play</button></li>
+<li><a href="vol2/midi/etude-30-switchyard.mid" download>30. Switchyard</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-30-switchyard.mid" data-title="30. Switchyard" aria-pressed="false" aria-label="Play 30. Switchyard">Play</button></li>
+<li><a href="vol2/midi/etude-31-phase-drift.mid" download>31. Phase Drift</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-31-phase-drift.mid" data-title="31. Phase Drift" aria-pressed="false" aria-label="Play 31. Phase Drift">Play</button></li>
+<li><a href="vol2/midi/etude-32-thunder-ledger.mid" download>32. Thunder Ledger</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-32-thunder-ledger.mid" data-title="32. Thunder Ledger" aria-pressed="false" aria-label="Play 32. Thunder Ledger">Play</button></li>
+<li><a href="vol2/midi/etude-33-cobalt-run.mid" download>33. Cobalt Run</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-33-cobalt-run.mid" data-title="33. Cobalt Run" aria-pressed="false" aria-label="Play 33. Cobalt Run">Play</button></li>
+<li><a href="vol2/midi/etude-34-night-market.mid" download>34. Night Market</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-34-night-market.mid" data-title="34. Night Market" aria-pressed="false" aria-label="Play 34. Night Market">Play</button></li>
+<li><a href="vol2/midi/etude-35-ember-logic.mid" download>35. Ember Logic</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-35-ember-logic.mid" data-title="35. Ember Logic" aria-pressed="false" aria-label="Play 35. Ember Logic">Play</button></li>
+<li><a href="vol2/midi/etude-36-granite-tide.mid" download>36. Granite Tide</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-36-granite-tide.mid" data-title="36. Granite Tide" aria-pressed="false" aria-label="Play 36. Granite Tide">Play</button></li>
+<li><a href="vol2/midi/etude-37-skyline-fracture.mid" download>37. Skyline Fracture</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-37-skyline-fracture.mid" data-title="37. Skyline Fracture" aria-pressed="false" aria-label="Play 37. Skyline Fracture">Play</button></li>
+<li><a href="vol2/midi/etude-38-quicksilver.mid" download>38. Quicksilver</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-38-quicksilver.mid" data-title="38. Quicksilver" aria-pressed="false" aria-label="Play 38. Quicksilver">Play</button></li>
+<li><a href="vol2/midi/etude-39-dust-devil.mid" download>39. Dust Devil</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-39-dust-devil.mid" data-title="39. Dust Devil" aria-pressed="false" aria-label="Play 39. Dust Devil">Play</button></li>
+<li><a href="vol2/midi/etude-40-last-exit-east.mid" download>40. Last Exit East</a><button type="button" class="midi-play midi-enhance" data-midi="vol2/midi/etude-40-last-exit-east.mid" data-title="40. Last Exit East" aria-pressed="false" aria-label="Play 40. Last Exit East">Play</button></li>
 </ul></section>
 <section aria-labelledby="reference-method-not-in-the-combined-pdf"><h2 id="reference-method-not-in-the-combined-pdf">Reference method (not in the combined PDF)</h2>
 <table><thead><tr><th scope="col">Download</th><th scope="col" class="n">Pages</th><th scope="col" class="n">Size</th><th scope="col">License</th></tr></thead><tbody>
@@ -115,4 +122,6 @@ The combined PDFs are also attached to each <a href="https://github.com/m-fin/eb
 </tbody></table></section>
 <footer><p>20 PDFs, plus 40 Vol. 2 listen-along MIDI files. Generated by <code>tools/make_index.py</code> from the files in this repository.
 Source, LilyPond files and generators: <a href="https://github.com/m-fin/eb-alto-sax-pack">github.com/m-fin/eb-alto-sax-pack</a>.</p></footer>
-</main></body></html>
+</main>
+<script type="module" src="site/midi-player.js"></script>
+</body></html>

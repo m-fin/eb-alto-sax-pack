@@ -26,3 +26,5 @@ jobs:
       - run: python3 tools/check_drift.py
       # 40 Vol. 2 MIDI files, concert pitch, fresh against the generator.
       - run: python3 tools/check_midi.py
+      # In-browser preview player: SMF parser on synthetic cases and committed Vol. 2 files.
+      - run: node --test tests/test_midi_player.mjs
